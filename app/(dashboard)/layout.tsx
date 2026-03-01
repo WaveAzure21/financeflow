@@ -23,14 +23,12 @@ export default function DashboardLayout({
     checkUser();
   }, []);
 
-  // Refresh avatar when pathname changes
   useEffect(() => {
     if (!loading) {
       refreshAvatar();
     }
   }, [pathname]);
 
-  // Listen for avatar update event
   useEffect(() => {
     const handleAvatarUpdate = (event: CustomEvent) => {
       if (event.detail?.avatarUrl !== undefined) {
@@ -45,7 +43,6 @@ export default function DashboardLayout({
     };
   }, []);
 
-  // Listen for display name update event
   useEffect(() => {
     const handleNameUpdate = (event: CustomEvent) => {
       if (event.detail?.userName !== undefined) {
@@ -84,12 +81,12 @@ export default function DashboardLayout({
       if (!user) return;
 
       const { data: rawPrefs } = await supabase
-  .from('user_preferences')
-  .select('*')
-  .eq('user_id', user.id)
-  .maybeSingle();
+        .from('user_preferences')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle();
 
-const prefs = rawPrefs as { avatar_url?: string; theme?: string } | null;
+      const prefs = rawPrefs as { avatar_url?: string; theme?: string } | null;
       
       if (prefs?.avatar_url) {
         setAvatarUrl(prefs.avatar_url);
@@ -230,8 +227,69 @@ const prefs = rawPrefs as { avatar_url?: string; theme?: string } | null;
         </div>
       </nav>
 
-      {/* Main Content */}
-      <main>{children}</main>
+      {/* Main Content with bottom padding for mobile nav */}
+      <main className="pb-20 md:pb-0">{children}</main>
+
+      {/* Mobile Bottom Navigation */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 z-50 safe-area-inset-bottom">
+        <div className="flex items-center justify-around py-2 px-2">
+          <Link
+            href="/dashboard"
+            className={`flex flex-col items-center gap-1 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+              pathname === '/dashboard'
+                ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span>Home</span>
+          </Link>
+
+          <Link
+            href="/transactions"
+            className={`flex flex-col items-center gap-1 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+              pathname === '/transactions'
+                ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>Transactions</span>
+          </Link>
+
+          <Link
+            href="/budget"
+            className={`flex flex-col items-center gap-1 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+              pathname === '/budget'
+                ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>Budget</span>
+          </Link>
+
+          <Link
+            href="/profile"
+            className={`flex flex-col items-center gap-1 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+              pathname === '/profile'
+                ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>Profile</span>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

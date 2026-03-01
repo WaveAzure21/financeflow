@@ -45,14 +45,14 @@ export default function LandingPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6">
               Take control of your
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
                 {' '}personal finances
               </span>
             </h1>
             
-            <p className="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto">
               Track every dollar, set smart budgets, and watch your savings grow with intelligent insights 
               tailored to your spending habits.
             </p>
@@ -73,37 +73,39 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Dashboard Preview */}
+          {/* Dashboard Preview - Fixed for mobile */}
           <div className="mt-16 relative">
-            <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 pointer-events-none"></div>
             <div className="rounded-2xl border border-slate-200 shadow-2xl overflow-hidden bg-white">
-              <div className="bg-slate-50 border-b border-slate-200 p-4 flex items-center gap-2">
+              <div className="bg-slate-50 border-b border-slate-200 p-3 sm:p-4 flex items-center gap-2">
                 <div className="flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                  <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-red-400"></div>
+                  <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-yellow-400"></div>
+                  <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-green-400"></div>
                 </div>
                 <div className="flex-1 text-center text-xs text-slate-500 font-mono">
                   your-dashboard
                 </div>
               </div>
-              <div className="p-8">
-                <div className="grid grid-cols-4 gap-4 mb-6">
+              <div className="p-4 sm:p-6 md:p-8">
+                {/* Stats Grid - Responsive */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6">
                   {['Income', 'Expenses', 'Savings', 'Budget'].map((label, i) => (
-                    <div key={i} className="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                    <div key={i} className="bg-slate-50 rounded-lg p-3 sm:p-4 border border-slate-200">
                       <div className="text-xs text-slate-500 mb-2">{label}</div>
-                      <div className="h-6 bg-slate-200 rounded w-24"></div>
+                      <div className="h-4 sm:h-6 bg-slate-200 rounded w-16 sm:w-24"></div>
                     </div>
                   ))}
                 </div>
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-                    <div className="h-4 bg-slate-200 rounded w-32 mb-4"></div>
-                    <div className="h-48 bg-slate-100 rounded"></div>
+                {/* Charts Grid - Stacks on mobile */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                  <div className="bg-slate-50 rounded-lg p-4 sm:p-6 border border-slate-200">
+                    <div className="h-3 sm:h-4 bg-slate-200 rounded w-24 sm:w-32 mb-3 sm:mb-4"></div>
+                    <div className="h-32 sm:h-48 bg-slate-100 rounded"></div>
                   </div>
-                  <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-                    <div className="h-4 bg-slate-200 rounded w-32 mb-4"></div>
-                    <div className="h-48 bg-slate-100 rounded"></div>
+                  <div className="bg-slate-50 rounded-lg p-4 sm:p-6 border border-slate-200">
+                    <div className="h-3 sm:h-4 bg-slate-200 rounded w-24 sm:w-32 mb-3 sm:mb-4"></div>
+                    <div className="h-32 sm:h-48 bg-slate-100 rounded"></div>
                   </div>
                 </div>
               </div>
@@ -116,15 +118,15 @@ export default function LandingPage() {
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
               Everything you need to manage your money
             </h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
               Simple, powerful tools designed for real people managing real finances
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             <FeatureCard
               icon={
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -187,7 +189,7 @@ export default function LandingPage() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
               Getting started is easy
             </h2>
           </div>
@@ -215,10 +217,10 @@ export default function LandingPage() {
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-br from-slate-900 to-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
             Ready to take control?
           </h2>
-          <p className="text-lg text-slate-300 mb-8">
+          <p className="text-base sm:text-lg text-slate-300 mb-8">
             Join people who are making smarter financial decisions every day
           </p>
           <Link
